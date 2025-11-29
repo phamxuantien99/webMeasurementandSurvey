@@ -200,7 +200,7 @@ const UnconfirmServey = () => {
               <tr>
                 <td
                   colSpan={headerNew.length + 2}
-                  className="py-4 text-center text-gray-500"
+                  className="py-4 text-center text-red-500"
                 >
                   Loading...
                 </td>
