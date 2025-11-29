@@ -37,7 +37,7 @@ const fetchDataProjectCode = async ({
 
   try {
     const res = await apiAxios.get(
-      "https://ec2api.deltatech-backend.com/api/v2/measurement/projects_that_have_measurement_report",
+      "https://ec2api.deltatech-backend.com/api/v1/measurement/projects_that_have_measurement_report",
       {
         params: {
           page: pageParam,

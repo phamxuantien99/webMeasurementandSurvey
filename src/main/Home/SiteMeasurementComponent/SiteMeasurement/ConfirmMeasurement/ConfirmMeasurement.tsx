@@ -64,7 +64,7 @@ const fetchDataMeasurementReport = async ({
 
   try {
     const res = await apiAxios.get(
-      "https://ec2api.deltatech-backend.com/api/v2/measurement/measurement_report",
+      "https://ec2api.deltatech-backend.com/api/v1/measurement/measurement_report",
       {
         params: {
           page: pageParam,
