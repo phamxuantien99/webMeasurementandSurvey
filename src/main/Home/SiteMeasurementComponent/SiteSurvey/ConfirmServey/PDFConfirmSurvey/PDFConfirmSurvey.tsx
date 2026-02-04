@@ -42,7 +42,7 @@ function PDFConfirmSurvey() {
   const fetchDataSurveyReport = async (session: string) => {
     try {
       const response = await apiAxios.get(
-        api.getListSummaryReportSurvey(session)
+        api.getListSummaryReportSurvey(session),
       );
       return response.data;
     } catch (error) {
@@ -56,7 +56,7 @@ function PDFConfirmSurvey() {
       ) {
         console.error(
           "data survey report detail summary project session",
-          (error as any).response.data
+          (error as any).response.data,
         );
       }
       throw error;
@@ -536,8 +536,9 @@ function PDFConfirmSurvey() {
                               fontSize: "12px",
                             }}
                             colSpan={2}
+                            rowSpan={2}
                           >
-                            Area In:
+                            Zoning Area:
                           </th>
                           <td
                             style={{
@@ -546,6 +547,7 @@ function PDFConfirmSurvey() {
                               fontSize: "12px",
                             }}
                             colSpan={2}
+                            rowSpan={2}
                           >
                             {item?.area_in}
                           </td>
@@ -602,7 +604,7 @@ function PDFConfirmSurvey() {
                           </th>
                         </tr>
                         <tr>
-                          <th
+                          {/* <th
                             style={{
                               textAlign: "center",
                               padding: "6px",
@@ -622,7 +624,7 @@ function PDFConfirmSurvey() {
                             colSpan={2}
                           >
                             {item?.area_out}
-                          </td>
+                          </td> */}
                           <th
                             style={{
                               textAlign: "center",
@@ -1344,7 +1346,7 @@ function PDFConfirmSurvey() {
                   </p>
                 </div>
               </div>
-            )
+            ),
           )}
         </div>
       </div>

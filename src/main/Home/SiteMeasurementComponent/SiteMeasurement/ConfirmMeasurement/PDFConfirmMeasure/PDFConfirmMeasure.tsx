@@ -8,11 +8,39 @@ import ReactToPrint from "react-to-print";
 
 import logo2 from "../../../../../../assets/images/logo2.png";
 
-import PictureSmall from "../../../../../../assets/images/Screenshot 2025-07-14 173445.png";
-import PictureLarge from "../../../../../../assets/images/Screenshot 2025-07-14 173549.png";
 import "./PDFConfirmMeasure.css";
 import apiAxios from "../../../../../../api/api";
 import { api } from "../../../../../service/api/endpoint";
+import InBWtoBW from "../../../../../../assets/images/In BW to BW.png";
+import OutBWtoBW from "../../../../../../assets/images/Out BW to BW.png";
+
+import InBWtoWW from "../../../../../../assets/images/In BW to WW.png";
+import OutBWtoWW from "../../../../../../assets/images/Out BW to WW.png";
+
+import InWWtoBW from "../../../../../../assets/images/In WW to BW.png";
+import OutWWtoBW from "../../../../../../assets/images/Out WW to BW.png";
+
+import InWWtoWW from "../../../../../../assets/images/In WW to WW.png";
+import OutWWtoWW from "../../../../../../assets/images/Out WW to WW.png";
+
+export const pictureMap = {
+  "B/W - B/W": {
+    large: OutBWtoBW,
+    small: InBWtoBW,
+  },
+  "B/W - W/W": {
+    large: OutBWtoWW,
+    small: InBWtoWW,
+  },
+  "W/W - B/W": {
+    large: OutWWtoBW,
+    small: InWWtoBW,
+  },
+  "W/W - W/W": {
+    large: OutWWtoWW,
+    small: InWWtoWW,
+  },
+};
 
 const override: CSSProperties = {
   display: "flex",
@@ -23,11 +51,11 @@ function PDFConfirmMeasure() {
   const { id } = useParams();
   const invoiceContentRef = useRef<any>();
   const NumberId = Number(id);
-
+  console.log(InBWtoBW);
   const fetchDataDetailById = async (idReport: number) => {
     try {
       const response = await apiAxios.get(
-        api.getDetailMeasurementReport(idReport)
+        api.getDetailMeasurementReport(idReport),
       );
       return response.data; // { confirm_projects: [], search_options: {} }
     } catch (error) {
@@ -56,6 +84,11 @@ function PDFConfirmMeasure() {
         data-testid="loader"
       />
     );
+
+  const imageConfig =
+    pictureMap[
+      dataDetailReportMeasurement?.installation_position as keyof typeof pictureMap
+    ] ?? pictureMap["B/W - B/W"];
 
   return (
     <div className="w-[1300px] mx-auto p-[3px]0">
@@ -149,56 +182,56 @@ function PDFConfirmMeasure() {
 
                   <tbody>
                     <tr>
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Project Ref No:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.project_number}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">Date:</th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">Date:</th>
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.date_create}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Customer Name:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.client_name}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Measure by:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.created_by}
                       </td>
                     </tr>
 
                     <tr>
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Job Site:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.location}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Contact:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.person_contact}
                       </td>
 
                       <th
-                        className="text-right p-[3px] text-[10px] capitalize"
+                        className="text-right p-[2px] text-[10px] capitalize"
                         colSpan={2}
                       >
                         Measurement reference Number:
                       </th>
                       <td
-                        className="text-center p-[3px] text-[10px]"
+                        className="text-center p-[2px] text-[10px]"
                         colSpan={2}
                       >
                         {dataDetailReportMeasurement?.project_number}-SiteMea-
@@ -228,7 +261,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -240,7 +273,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -251,7 +284,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -263,7 +296,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -276,7 +309,7 @@ function PDFConfirmMeasure() {
                       colSpan={4}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "14px",
                         fontWeight: "bold",
@@ -291,7 +324,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -303,7 +336,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -314,7 +347,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -326,7 +359,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -339,7 +372,7 @@ function PDFConfirmMeasure() {
                       colSpan={4}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         fontWeight: "bold",
                         border: "1px solid black",
@@ -353,7 +386,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -365,7 +398,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -376,7 +409,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -388,7 +421,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -401,7 +434,7 @@ function PDFConfirmMeasure() {
                       colSpan={1}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -412,7 +445,7 @@ function PDFConfirmMeasure() {
                       colSpan={1}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -423,7 +456,7 @@ function PDFConfirmMeasure() {
                       colSpan={1}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -434,7 +467,7 @@ function PDFConfirmMeasure() {
                       colSpan={1}
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -447,7 +480,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -459,7 +492,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -470,7 +503,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -482,7 +515,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -493,7 +526,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -504,7 +537,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -520,7 +553,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -536,7 +569,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -551,7 +584,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -563,7 +596,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -575,7 +608,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "right",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -587,7 +620,7 @@ function PDFConfirmMeasure() {
                     <td
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -599,7 +632,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -610,7 +643,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -626,7 +659,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         fontSize: "10px",
                         border: "1px solid black",
                       }}
@@ -642,7 +675,7 @@ function PDFConfirmMeasure() {
                     <th
                       style={{
                         textAlign: "center",
-                        padding: "3px",
+                        padding: "2px",
                         textTransform: "capitalize",
                         fontSize: "10px",
                         border: "1px solid black",
@@ -666,25 +699,30 @@ function PDFConfirmMeasure() {
                   <tbody>
                     <tr>
                       <th colSpan={1} rowSpan={7}>
-                        <img
-                          style={{ width: "250px", height: "auto" }}
-                          src={PictureLarge}
-                          alt="logo"
-                        />
+                        {imageConfig?.large && (
+                          <img
+                            style={{ width: "250px", height: "auto" }}
+                            src={imageConfig.large}
+                            alt="large"
+                          />
+                        )}
                       </th>
+
                       <th colSpan={1} rowSpan={7}>
-                        <img
-                          style={{ width: "150px", height: "auto" }}
-                          src={PictureSmall}
-                          alt="logo"
-                        />
+                        {imageConfig?.small && (
+                          <img
+                            style={{ width: "150px", height: "auto" }}
+                            src={imageConfig.small}
+                            alt="small"
+                          />
+                        )}
                       </th>
                     </tr>
                     <tr>
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -694,7 +732,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -707,7 +745,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -720,7 +758,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -732,7 +770,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -742,7 +780,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -755,7 +793,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -768,7 +806,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -780,7 +818,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -790,7 +828,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -803,7 +841,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -816,7 +854,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -828,7 +866,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -841,14 +879,14 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       ></th>
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -857,7 +895,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -866,7 +904,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -877,7 +915,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -887,7 +925,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -900,7 +938,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -913,7 +951,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -940,7 +978,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -951,7 +989,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -961,7 +999,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -974,7 +1012,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -987,7 +1025,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -999,14 +1037,14 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       ></th>
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1015,7 +1053,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1024,7 +1062,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1033,7 +1071,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "14px",
                         }}
@@ -1046,7 +1084,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1056,7 +1094,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1069,7 +1107,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1082,7 +1120,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1092,7 +1130,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1105,7 +1143,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1115,7 +1153,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1128,7 +1166,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1141,7 +1179,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1151,7 +1189,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1159,7 +1197,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1169,7 +1207,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1179,7 +1217,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1191,7 +1229,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1201,7 +1239,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1214,7 +1252,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1227,7 +1265,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1237,7 +1275,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1247,7 +1285,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1260,7 +1298,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1273,7 +1311,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1285,7 +1323,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1295,7 +1333,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1308,7 +1346,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1321,7 +1359,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1331,7 +1369,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1341,7 +1379,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1354,7 +1392,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1367,7 +1405,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1379,7 +1417,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1390,7 +1428,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1400,7 +1438,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1413,7 +1451,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1426,7 +1464,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1438,7 +1476,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1446,7 +1484,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1456,7 +1494,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1466,7 +1504,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1476,7 +1514,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1486,7 +1524,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1499,7 +1537,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1512,7 +1550,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1524,7 +1562,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1534,7 +1572,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1547,7 +1585,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1560,7 +1598,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1570,7 +1608,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1583,7 +1621,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1593,7 +1631,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1606,7 +1644,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1619,7 +1657,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1629,7 +1667,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1637,7 +1675,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1647,7 +1685,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1657,7 +1695,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1669,7 +1707,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1679,7 +1717,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1692,7 +1730,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1705,7 +1743,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1715,7 +1753,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1725,7 +1763,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1738,7 +1776,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1751,7 +1789,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1763,7 +1801,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1773,7 +1811,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1786,7 +1824,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1799,7 +1837,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1809,7 +1847,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1819,7 +1857,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1832,7 +1870,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1845,7 +1883,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1857,7 +1895,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "left",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1870,7 +1908,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1880,7 +1918,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1893,7 +1931,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1906,7 +1944,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1918,7 +1956,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1928,7 +1966,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1941,7 +1979,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           fontSize: "10px",
                         }}
                       >
@@ -1954,7 +1992,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1966,7 +2004,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}
@@ -1977,7 +2015,7 @@ function PDFConfirmMeasure() {
                       <th
                         style={{
                           textAlign: "center",
-                          padding: "3px",
+                          padding: "2px",
                           textTransform: "capitalize",
                           fontSize: "10px",
                         }}

@@ -8,11 +8,40 @@ import ReactToPrint from "react-to-print";
 
 import logo2 from "../../../../../../assets/images/logo2.png";
 
-import PictureSmall from "../../../../../../assets/images/Screenshot 2025-07-14 173445.png";
-import PictureLarge from "../../../../../../assets/images/Screenshot 2025-07-14 173549.png";
-import "../../ConfirmMeasurement/PDFConfirmMeasure/PDFConfirmMeasure.css";
 import apiAxios from "../../../../../../api/api";
 import { api } from "../../../../../service/api/endpoint";
+import "../../ConfirmMeasurement/PDFConfirmMeasure/PDFConfirmMeasure.css";
+
+import InBWtoBW from "../../../../../../assets/images/In BW to BW.png";
+import OutBWtoBW from "../../../../../../assets/images/Out BW to BW.png";
+
+import InBWtoWW from "../../../../../../assets/images/In BW to WW.png";
+import OutBWtoWW from "../../../../../../assets/images/Out BW to WW.png";
+
+import InWWtoBW from "../../../../../../assets/images/In WW to BW.png";
+import OutWWtoBW from "../../../../../../assets/images/Out WW to BW.png";
+
+import InWWtoWW from "../../../../../../assets/images/In WW to WW.png";
+import OutWWtoWW from "../../../../../../assets/images/Out WW to WW.png";
+
+export const pictureMap = {
+  "B/W - B/W": {
+    large: OutBWtoBW,
+    small: InBWtoBW,
+  },
+  "B/W - W/W": {
+    large: OutBWtoWW,
+    small: InBWtoWW,
+  },
+  "W/W - B/W": {
+    large: OutWWtoBW,
+    small: InWWtoBW,
+  },
+  "W/W - W/W": {
+    large: OutWWtoWW,
+    small: InWWtoWW,
+  },
+};
 
 const override: CSSProperties = {
   display: "flex",
@@ -27,7 +56,7 @@ function PDFUnconfirmMeasure() {
   const fetchDataDetailById = async (idReport: number) => {
     try {
       const response = await apiAxios.get(
-        api.getDetailMeasurementReport(idReport)
+        api.getDetailMeasurementReport(idReport),
       );
       return response.data; // { confirm_projects: [], search_options: {} }
     } catch (error) {
@@ -57,8 +86,13 @@ function PDFUnconfirmMeasure() {
       />
     );
 
+  const imageConfig =
+    pictureMap[
+      dataDetailReportMeasurement?.installation_position as keyof typeof pictureMap
+    ] ?? pictureMap["B/W - B/W"];
+
   return (
-    <div className="w-[1300px] mx-auto p-[3px]0">
+    <div className="w-[1300px] mx-auto p-[2px]0">
       <div className="flex justify-between dataDetailReportMeasurements-center">
         <div className="text-center mb-5">
           <ReactToPrint
@@ -106,7 +140,7 @@ function PDFUnconfirmMeasure() {
               className="invoice-container position: relative;  background-color: #ffffff; overflow: hidden; width: 250mm; min-height: 280mm;  margin: auto; background: white; "
             >
               <div className="display: flex; items-center: center; padding: 1px 20px; justify-content: space-around;">
-                <div className="flex gap-[3px]0 justify-between items-center mt-10 border-b border-solid border-gray-400 pb-3 w-5/6 mx-auto margin-bottom-5">
+                <div className="flex gap-[2px]0 justify-between items-center mt-10 border-b border-solid border-gray-400 pb-3 w-5/6 mx-auto margin-bottom-5">
                   <img src={logo2} alt="logo" className="w-[300px]" />
 
                   <div className="text-right text-[10px]">
@@ -149,54 +183,54 @@ function PDFUnconfirmMeasure() {
 
                   <tbody>
                     <tr>
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Project Ref No:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">N/A</td>
+                      <td className="text-center p-[2px] text-[10px]">N/A</td>
 
-                      <th className="text-right p-[3px] text-[10px]">Date:</th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">Date:</th>
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.date_create}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Customer Name:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.client_name}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Measure by:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.created_by}
                       </td>
                     </tr>
 
                     <tr>
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Job Site:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.location}
                       </td>
 
-                      <th className="text-right p-[3px] text-[10px]">
+                      <th className="text-right p-[2px] text-[10px]">
                         Contact:
                       </th>
-                      <td className="text-center p-[3px] text-[10px]">
+                      <td className="text-center p-[2px] text-[10px]">
                         {dataDetailReportMeasurement?.person_contact}
                       </td>
 
                       <th
-                        className="text-right p-[3px] text-[10px] capitalize"
+                        className="text-right p-[2px] text-[10px] capitalize"
                         colSpan={2}
                       >
                         Measurement reference Number:
                       </th>
                       <td
-                        className="text-center p-[3px] text-[10px]"
+                        className="text-center p-[2px] text-[10px]"
                         colSpan={2}
                       >
                         N/A-SiteMea-
@@ -664,18 +698,23 @@ function PDFUnconfirmMeasure() {
                   <tbody>
                     <tr>
                       <th colSpan={1} rowSpan={7}>
-                        <img
-                          style={{ width: "250px", height: "auto" }}
-                          src={PictureLarge}
-                          alt="logo"
-                        />
+                        {imageConfig?.large && (
+                          <img
+                            style={{ width: "250px", height: "auto" }}
+                            src={imageConfig.large}
+                            alt="large"
+                          />
+                        )}
                       </th>
+
                       <th colSpan={1} rowSpan={7}>
-                        <img
-                          style={{ width: "150px", height: "auto" }}
-                          src={PictureSmall}
-                          alt="logo"
-                        />
+                        {imageConfig?.small && (
+                          <img
+                            style={{ width: "150px", height: "auto" }}
+                            src={imageConfig.small}
+                            alt="small"
+                          />
+                        )}
                       </th>
                     </tr>
                     <tr>
